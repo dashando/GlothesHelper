@@ -26,12 +26,26 @@ kotlin {
 val webAssets by tasks.registering(Copy::class) {
     from(rootProject.layout.projectDirectory.dir("models")) {
         into("models")
+        exclude("*.part*")
     }
     from(rootProject.layout.projectDirectory.dir("licenses")) {
         into("licenses")
     }
     from(rootProject.layout.projectDirectory.dir("shared/src/wasmJsMain/resources"))
     into(layout.buildDirectory.dir("generated/webAssets"))
+    doLast {
+        val target = layout.buildDirectory.file("generated/webAssets/models/mobileclip2_s0.onnx").get().asFile
+        if (!target.exists()) {
+            val parts = rootProject.layout.projectDirectory.dir("models").asFile
+                .listFiles { _, name -> name.startsWith("mobileclip2_s0.onnx.part") }
+                ?.sortedBy { it.name }
+                .orEmpty()
+            if (parts.isNotEmpty()) {
+                target.parentFile.mkdirs()
+                target.outputStream().use { out -> parts.forEach { part -> part.inputStream().use { it.copyTo(out) } } }
+            }
+        }
+    }
 }
 tasks.matching { it.name.contains("ProcessResources") }.configureEach {
     dependsOn(webAssets)

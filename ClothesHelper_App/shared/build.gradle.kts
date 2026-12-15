@@ -121,10 +121,26 @@ compose.resources {
     customDirectory(sourceSetName = "commonMain", directoryProvider = layout.buildDirectory.dir("generated/modelResources"))
 }
 val syncModels by tasks.registering(Copy::class) {
-    from(rootProject.layout.projectDirectory.dir("models")) { into("files/models") }
+    from(rootProject.layout.projectDirectory.dir("models")) {
+        into("files/models")
+        exclude("*.part*")
+    }
     from(rootProject.layout.projectDirectory.dir("licenses")) { into("files/licenses") }
     from(project.layout.projectDirectory.dir("src/commonMain/composeResources/files/demo")) { into("files/demo") }
     into(layout.buildDirectory.dir("generated/modelResources"))
+    doLast {
+        val target = layout.buildDirectory.file("generated/modelResources/files/models/mobileclip2_s0.onnx").get().asFile
+        if (!target.exists()) {
+            val parts = rootProject.layout.projectDirectory.dir("models").asFile
+                .listFiles { _, name -> name.startsWith("mobileclip2_s0.onnx.part") }
+                ?.sortedBy { it.name }
+                .orEmpty()
+            if (parts.isNotEmpty()) {
+                target.parentFile.mkdirs()
+                target.outputStream().use { out -> parts.forEach { part -> part.inputStream().use { it.copyTo(out) } } }
+            }
+        }
+    }
 }
 tasks.matching { it.name.contains("Resources") || it.name.startsWith("generateComposeRes") }.configureEach {
     dependsOn(syncModels)

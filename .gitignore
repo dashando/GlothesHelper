@@ -26,3 +26,4 @@ __pycache__/
 **/.codegraph/
 **/hs_err_pid*.log
 *.xcuserstate
+ClothesHelper_App/models/mobileclip2_s0.onnx
