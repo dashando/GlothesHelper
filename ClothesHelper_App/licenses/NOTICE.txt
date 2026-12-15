@@ -1,0 +1,23 @@
+ClothesHelper is an academic research prototype.
+
+Apple Machine Learning Research Model is licensed under the Apple Machine Learning Research Model License Agreement.
+MobileCLIP2-S0 image encoder: Apple Inc., https://github.com/apple-aiml-research/ml-mobileclip
+Model derivative: exported to ONNX opset 17, inference-time reparameterization, image encoder only, no fine-tuning.
+Category embeddings: averaged normalized text embeddings from the original text encoder and the prompts in tools/export_models.py.
+Weights source: https://huggingface.co/apple/MobileCLIP2-S0
+Full model agreement: MobileCLIP-MODELS.txt
+
+U2NetP: Xuebin Qin and the U-2-Net authors, https://github.com/xuebinqin/U-2-Net
+Exported to ONNX opset 17, first segmentation output only, no fine-tuning.
+License: U2Net.txt
+
+ONNX Runtime: Microsoft, https://github.com/microsoft/onnxruntime
+License: ONNXRuntime.txt
+
+Weather and geocoding: Open-Meteo, https://open-meteo.com
+Weather data attribution: Open-Meteo, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+Evaluation photos are downloaded separately from Fashion Product Images (Small) by Param Aggarwal.
+Source and original labels: https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
+Mirror: https://huggingface.co/datasets/ashraq/fashion-product-images-small
+Evaluation images are not bundled with the application.

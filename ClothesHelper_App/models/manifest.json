@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "classification_input": [
+    1,
+    3,
+    256,
+    256
+  ],
+  "segmentation_input": [
+    1,
+    3,
+    320,
+    320
+  ],
+  "files": {
+    "categories.json": {
+      "bytes": 65914,
+      "sha256": "f54f0e65723f474b8f43a2743e7abbd1a1d4cdb6699ffcc2c310b59889b0b0e2"
+    },
+    "mobileclip2_s0.onnx": {
+      "bytes": 45542174,
+      "sha256": "8133c20280ab2d87015aabb7aee8b26d99653c09ca3c7f0ccf829ca3af7b318d"
+    },
+    "u2netp.onnx": {
+      "bytes": 4615346,
+      "sha256": "576d210dfde3687d4959bdd747ce88b4640a4b23aa3dbdf1442510713f58d9ca"
+    }
+  }
+}

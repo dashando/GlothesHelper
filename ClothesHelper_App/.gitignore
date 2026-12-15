@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.venv/
+.DS_Store
+.idea/
+*.xcuserstate
+**/Pods/
+**/xcuserdata/
+webApp/node_modules/
+.toolchains/
+hs_err_pid*.log

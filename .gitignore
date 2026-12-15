@@ -12,8 +12,17 @@ __pycache__/
 # SQLite lock files
 *.db-journal
 
-# IDEs
+# IDEs & Gradle / CMP
 .idea/
 .vscode/
-build/
-.gradle/
+**/build/
+**/.gradle/
+**/.kotlin/
+**/local.properties
+**/.venv/
+**/.toolchains/
+**/Pods/
+**/node_modules/
+**/.codegraph/
+**/hs_err_pid*.log
+*.xcuserstate
