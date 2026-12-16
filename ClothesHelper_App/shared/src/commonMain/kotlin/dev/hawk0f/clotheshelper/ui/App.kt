@@ -40,6 +40,9 @@ data object SuggestRoute
 @Serializable
 data object EditRoute
 
+@Serializable
+data object TrendsRoute
+
 private val editorialColorScheme = lightColorScheme(
     primary = EditorialPalette.Ink,
     onPrimary = EditorialPalette.Surface,
@@ -62,7 +65,9 @@ fun App(services: PlatformServices) {
         val navigation = rememberNavController()
         val backStack by navigation.currentBackStackEntryAsState()
         val route = backStack?.destination?.route.orEmpty()
-        val wardrobeSelected = route.contains("WardrobeRoute")
+        val wardrobeSelected = route.contains("WardrobeRoute") || route.contains("EditRoute")
+        val suggestSelected = route.contains("SuggestRoute")
+        val trendsSelected = route.contains("TrendsRoute")
 
         BoxWithConstraints(Modifier.fillMaxSize().background(EditorialPalette.Background)) {
             val wide = maxWidth >= 840.dp
@@ -94,10 +99,26 @@ fun App(services: PlatformServices) {
                             label = { Text("Гардероб") }
                         )
                         NavigationRailItem(
-                            selected = !wardrobeSelected,
-                            onClick = { navigation.navigate(SuggestRoute) { launchSingleTop = true } },
+                            selected = suggestSelected,
+                            onClick = {
+                                navigation.navigate(SuggestRoute) {
+                                    popUpTo<WardrobeRoute>()
+                                    launchSingleTop = true
+                                }
+                            },
                             icon = { Text("✦") },
                             label = { Text("Образы") }
+                        )
+                        NavigationRailItem(
+                            selected = trendsSelected,
+                            onClick = {
+                                navigation.navigate(TrendsRoute) {
+                                    popUpTo<WardrobeRoute>()
+                                    launchSingleTop = true
+                                }
+                            },
+                            icon = { Text("◈") },
+                            label = { Text("Тренды") }
                         )
                     }
                 }
@@ -119,10 +140,26 @@ fun App(services: PlatformServices) {
                                     label = { Text("Гардероб") }
                                 )
                                 NavigationBarItem(
-                                    selected = !wardrobeSelected,
-                                    onClick = { navigation.navigate(SuggestRoute) { launchSingleTop = true } },
+                                    selected = suggestSelected,
+                                    onClick = {
+                                        navigation.navigate(SuggestRoute) {
+                                            popUpTo<WardrobeRoute>()
+                                            launchSingleTop = true
+                                        }
+                                    },
                                     icon = { Text("✦") },
                                     label = { Text("Образы") }
+                                )
+                                NavigationBarItem(
+                                    selected = trendsSelected,
+                                    onClick = {
+                                        navigation.navigate(TrendsRoute) {
+                                            popUpTo<WardrobeRoute>()
+                                            launchSingleTop = true
+                                        }
+                                    },
+                                    icon = { Text("◈") },
+                                    label = { Text("Тренды") }
                                 )
                             }
                         }
@@ -212,6 +249,25 @@ fun App(services: PlatformServices) {
                                 )
                             }
                             composable<SuggestRoute> { SuggestScreen(state, model, services, wide) }
+                            composable<TrendsRoute> {
+                                TrendsScreen(
+                                    state = state,
+                                    model = model,
+                                    services = services,
+                                    wide = wide,
+                                    onSelectLookOccasion = { occasion ->
+                                        model.applyTrendOccasion(occasion)
+                                        navigation.navigate(SuggestRoute) {
+                                            popUpTo<WardrobeRoute>()
+                                            launchSingleTop = true
+                                        }
+                                    },
+                                    onAddTrendItem = { category, color, name ->
+                                        model.applyTrendToDraft(category, color, name)
+                                        navigation.navigate(EditRoute)
+                                    }
+                                )
+                            }
                             composable<EditRoute> {
                                 DisposableEffect(Unit) {
                                     onDispose { model.cancelRecognition() }

@@ -3,6 +3,7 @@ package dev.hawk0f.clotheshelper.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.hawk0f.clotheshelper.data.DemoData
+import dev.hawk0f.clotheshelper.data.SeasonTrendsCatalog
 import dev.hawk0f.clotheshelper.domain.*
 import dev.hawk0f.clotheshelper.platform.PlatformServices
 import dev.hawk0f.clotheshelper.platform.newId
@@ -48,7 +49,11 @@ data class AppState(
     val windText: String = "3",
     val recommending: Boolean = false,
     val weather: WeatherConditions? = null,
-    val result: RecommendationResult? = null
+    val result: RecommendationResult? = null,
+    val trends: SeasonTrendsReport? = null,
+    val trendsLoading: Boolean = false,
+    val trendsUpdatedEpoch: Long = 0L,
+    val selectedSeason: Season? = null
 )
 
 class WardrobeViewModel(private val services: PlatformServices, private val clock: Clock = Clock.System) : ViewModel() {
@@ -57,10 +62,15 @@ class WardrobeViewModel(private val services: PlatformServices, private val cloc
     private var recognitionJob: Job? = null
     private var searchJob: Job? = null
     private var recommendationJob: Job? = null
+    private var trendsJob: Job? = null
     private val recommender = RulesOutfitRecommender()
     private var savedCity: City? = null
 
     init {
+        val now = clock.now()
+        val tz = TimeZone.currentSystemDefault()
+        val initialSeason = Season.fromDate(now.toLocalDateTime(tz).date, null)
+        mutableState.update { it.copy(trends = SeasonTrendsCatalog.build(initialSeason, now, tz)) }
         observeWardrobe()
         viewModelScope.launch {
             try {
@@ -76,6 +86,7 @@ class WardrobeViewModel(private val services: PlatformServices, private val cloc
                 showError("Не удалось восстановить выбранный город: ${error.message}")
             }
         }
+        refreshTrends(force = true)
     }
 
     private fun observeWardrobe() {
@@ -139,6 +150,83 @@ class WardrobeViewModel(private val services: PlatformServices, private val cloc
                 error = null
             )
         }
+    }
+
+    fun applyTrendToDraft(category: Category, color: GarmentColor, name: String) {
+        if (state.value.saving) return
+        cancelRecognition()
+        mutableState.update {
+            it.copy(
+                demo = false,
+                draft = ItemDraft(
+                    name = name,
+                    category = category,
+                    color = color,
+                    warmth = when (activeSeason()) {
+                        Season.WINTER -> Warmth.WARM
+                        Season.SUMMER -> Warmth.LIGHT
+                        Season.SPRING, Season.AUTUMN -> Warmth.MILD
+                    },
+                    style = Style.SMART,
+                    autoFilledName = false
+                ),
+                recognition = null,
+                error = null
+            )
+        }
+    }
+
+    fun activeTimezone(): TimeZone =
+        state.value.city?.timezone?.let { runCatching { TimeZone.of(it) }.getOrNull() } ?: TimeZone.currentSystemDefault()
+
+    fun activeSeason(): Season {
+        state.value.selectedSeason?.let { return it }
+        val tz = activeTimezone()
+        val date = clock.now().toLocalDateTime(tz).date
+        return Season.fromDate(date, state.value.city?.latitude)
+    }
+
+    fun selectSeason(season: Season?) {
+        mutableState.update { it.copy(selectedSeason = season) }
+        refreshTrends(force = true)
+    }
+
+    fun refreshTrends(force: Boolean = false) {
+        val now = clock.now()
+        val targetSeason = activeSeason()
+        val current = state.value
+        val stale = (now.epochSeconds - current.trendsUpdatedEpoch) >= 1800L
+        if (!force && !stale && current.trends?.season == targetSeason) return
+        trendsJob?.cancel()
+        trendsJob = viewModelScope.launch {
+            val tz = activeTimezone()
+            mutableState.update {
+                it.copy(
+                    trendsLoading = true,
+                    trends = it.trends?.takeIf { rep -> rep.season == targetSeason }
+                        ?: SeasonTrendsCatalog.build(targetSeason, now, tz)
+                )
+            }
+            try {
+                val updated = services.trends.fetchTrends(targetSeason, now, tz)
+                ensureActive()
+                mutableState.update {
+                    it.copy(
+                        trends = updated,
+                        trendsUpdatedEpoch = clock.now().epochSeconds
+                    )
+                }
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+            } finally {
+                if (isActive) mutableState.update { it.copy(trendsLoading = false) }
+            }
+        }
+    }
+
+    fun applyTrendOccasion(occasion: Occasion) {
+        changeSelection { it.copy(occasion = occasion) }
+        recommend()
     }
 
     fun setPhoto(photo: ImportedPhoto?) {
@@ -301,6 +389,7 @@ class WardrobeViewModel(private val services: PlatformServices, private val cloc
         }
         val now = clock.now().toLocalDateTime(TimeZone.of(city.timezone))
         changeSelection { it.copy(city = city, cities = emptyList(), hour = now.hour) }
+        refreshTrends(force = true)
     }
 
     fun changeSelection(change: (AppState) -> AppState) {

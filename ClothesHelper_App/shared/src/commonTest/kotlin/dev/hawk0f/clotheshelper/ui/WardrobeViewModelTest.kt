@@ -60,6 +60,10 @@ class WardrobeViewModelTest {
             override suspend fun searchCities(query: String) = emptyList<City>()
             override suspend fun forecast(city: City, date: String, hour: Int) = error("Offline")
         }
+        override val trends = object : TrendsRepository {
+            override suspend fun fetchTrends(season: Season, now: Instant, timezone: kotlinx.datetime.TimeZone) =
+                dev.hawk0f.clotheshelper.data.SeasonTrendsCatalog.build(season, now, timezone, fromRemoteFeed = false)
+        }
         override val cities = object : CityStorage {
             override suspend fun load(): City? = null
             override suspend fun save(city: City) = Unit

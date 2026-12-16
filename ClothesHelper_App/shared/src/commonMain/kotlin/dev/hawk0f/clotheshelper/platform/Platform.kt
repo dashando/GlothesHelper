@@ -15,6 +15,7 @@ interface PlatformServices {
     val photos: PhotoStorage
     val recognizer: ClothingRecognizer
     val weather: WeatherRepository
+    val trends: TrendsRepository
     val platformName: String
 }
 

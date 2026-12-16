@@ -1,5 +1,7 @@
 package dev.hawk0f.clotheshelper.domain
 
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.Month
 import kotlinx.serialization.Serializable
 
 @Serializable
@@ -91,3 +93,66 @@ data class Recognition(
 )
 data class ImportedPhoto(val bytes: ByteArray, val name: String)
 data class PixelImage(val width: Int, val height: Int, val argb: IntArray)
+
+@Serializable
+enum class Season(val title: String, val periodTitle: String) {
+    WINTER("Зима", "Декабрь – Февраль"),
+    SPRING("Весна", "Март – Май"),
+    SUMMER("Лето", "Июнь – Август"),
+    AUTUMN("Осень", "Сентябрь – Ноябрь");
+
+    companion object {
+        fun fromDate(date: LocalDate, latitude: Double? = null): Season {
+            val northern = when (date.month) {
+                Month.DECEMBER, Month.JANUARY, Month.FEBRUARY -> WINTER
+                Month.MARCH, Month.APRIL, Month.MAY -> SPRING
+                Month.JUNE, Month.JULY, Month.AUGUST -> SUMMER
+                Month.SEPTEMBER, Month.OCTOBER, Month.NOVEMBER -> AUTUMN
+            }
+            if (latitude != null && latitude < 0.0) {
+                return when (northern) {
+                    WINTER -> SUMMER
+                    SPRING -> AUTUMN
+                    SUMMER -> WINTER
+                    AUTUMN -> SPRING
+                }
+            }
+            return northern
+        }
+    }
+}
+
+@Serializable
+data class TrendColor(
+    val name: String,
+    val hex: Int,
+    val garmentColor: GarmentColor,
+    val note: String
+)
+
+@Serializable
+data class TrendLook(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val tags: List<String>,
+    val keyItems: List<String>,
+    val colors: List<GarmentColor>,
+    val occasion: Occasion,
+    val suggestedCategory: Category,
+    val photoId: String,
+    val sourceLabel: String = "Pinterest · Editorial"
+)
+
+@Serializable
+data class SeasonTrendsReport(
+    val season: Season,
+    val seasonHeadline: String,
+    val seasonSummary: String,
+    val weekIndex: Int,
+    val updatedAtLabel: String,
+    val palette: List<TrendColor>,
+    val keyPieces: List<String>,
+    val looks: List<TrendLook>,
+    val fromRemoteFeed: Boolean = false
+)

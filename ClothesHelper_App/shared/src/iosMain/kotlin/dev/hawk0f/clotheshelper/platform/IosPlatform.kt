@@ -41,7 +41,9 @@ class IosServices : PlatformServices {
     override val cities = RoomCityStorage(database)
     override val photos = IosPhotoStorage("$directory/photos")
     override val recognizer = OfflineRecognizer(IosModelRunner())
-    override val weather = OpenMeteoRepository(configuredClient(HttpClient(Darwin)))
+    private val httpClient = configuredClient(HttpClient(Darwin))
+    override val weather = OpenMeteoRepository(httpClient)
+    override val trends = RemoteTrendsRepository(httpClient)
     override val platformName = "iOS"
 }
 

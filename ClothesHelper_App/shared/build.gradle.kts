@@ -127,6 +127,7 @@ val syncModels by tasks.registering(Copy::class) {
     }
     from(rootProject.layout.projectDirectory.dir("licenses")) { into("files/licenses") }
     from(project.layout.projectDirectory.dir("src/commonMain/composeResources/files/demo")) { into("files/demo") }
+    from(project.layout.projectDirectory.dir("src/commonMain/composeResources/files/trends")) { into("files/trends") }
     into(layout.buildDirectory.dir("generated/modelResources"))
     doLast {
         val target = layout.buildDirectory.file("generated/modelResources/files/models/mobileclip2_s0.onnx").get().asFile

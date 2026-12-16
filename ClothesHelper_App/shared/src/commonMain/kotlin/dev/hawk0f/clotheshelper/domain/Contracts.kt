@@ -1,6 +1,8 @@
 package dev.hawk0f.clotheshelper.domain
 
 import kotlinx.coroutines.flow.Flow
+import kotlinx.datetime.TimeZone
+import kotlin.time.Instant
 
 interface WardrobeRepository {
     val items: Flow<List<ClothingItem>>
@@ -38,4 +40,8 @@ interface ModelRunner {
 interface CityStorage {
     suspend fun load(): City?
     suspend fun save(city: City)
+}
+
+interface TrendsRepository {
+    suspend fun fetchTrends(season: Season, now: Instant, timezone: TimeZone): SeasonTrendsReport
 }

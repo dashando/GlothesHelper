@@ -1,0 +1,222 @@
+{
+  "version": 1,
+  "seasons": {
+    "WINTER": {
+      "headline": "Тихая роскошь, бордо и многослойная шерсть",
+      "summary": "Актуальные цвета зимы: глубокий бургунди, горький шоколад, кемел и графитовый меланж. Ставка на длинные пальто, кашемир и структурную кожу.",
+      "palette": [
+        { "name": "Бургунди и винный", "hex": 7216938, "garmentColor": "RED", "note": "Главный акцент зимы для платьев и сумок" },
+        { "name": "Горький шоколад", "hex": 4928553, "garmentColor": "BROWN", "note": "Благородная альтернатива чёрному в коже и обуви" },
+        { "name": "Кемел и тауп", "hex": 13217160, "garmentColor": "BEIGE", "note": "База стиля quiet luxury для пальто и трикотажа" },
+        { "name": "Графитовый меланж", "hex": 6119526, "garmentColor": "GRAY", "note": "Сдержанный тон для шерстяных брюк и шарфов" }
+      ],
+      "keyPieces": [
+        "Длинное шерстяное пальто с поясом в оттенке кемел или тауп",
+        "Атласное платье цвета бордо для вечерних выходов",
+        "Кожаная косуха или тёплый жакет в многослойных образах",
+        "Кашемировый шарф с бахромой и структурная сумка-тоут",
+        "Кожаные челси и лаконичные часы на ремешке"
+      ],
+      "looks": [
+        {
+          "id": "win-taupe",
+          "title": "Тауп и структурный жакет",
+          "subtitle": "Архитектурный жакет на запáх, сумка-тоут и контрастная обувь",
+          "tags": ["Quiet Luxury", "Работа", "Тауп"],
+          "keyItems": ["Жакет на запáх", "Структурная сумка", "Лоферы или лодочки"],
+          "colors": ["BEIGE", "BROWN", "BLACK"],
+          "occasion": "WORK",
+          "suggestedCategory": "OUTERWEAR",
+          "photoId": "trend:trend_winter_taupe.jpg",
+          "sourceLabel": "Pinterest · Quiet Luxury"
+        },
+        {
+          "id": "win-burgundy",
+          "title": "Глубокий бордо на выход",
+          "subtitle": "Драпированный шёлк в винном тоне для свиданий и зимних вечеров",
+          "tags": ["Bordeaux", "Свидание", "Шёлк"],
+          "keyItems": ["Бордовое платье", "Чёрная или винная сумка", "Каблук или ботильоны"],
+          "colors": ["RED", "BLACK"],
+          "occasion": "DATE",
+          "suggestedCategory": "DRESS",
+          "photoId": "trend:trend_winter_burgundy.jpg",
+          "sourceLabel": "Pinterest · Evening Edit"
+        },
+        {
+          "id": "win-camel",
+          "title": "Кемел и кашемир",
+          "subtitle": "Тёплое шерстяное пальто поверх чёрной водолазки или джемпера",
+          "tags": ["Camel Coat", "Учёба", "Прогулка"],
+          "keyItems": ["Шерстяное пальто", "Тёмные брюки", "Кашемировый шарф"],
+          "colors": ["BEIGE", "BLACK", "GRAY"],
+          "occasion": "STUDY",
+          "suggestedCategory": "OUTERWEAR",
+          "photoId": "demo:beige_coat.jpg",
+          "sourceLabel": "Pinterest · Winter Capsule"
+        }
+      ]
+    },
+    "SPRING": {
+      "headline": "Шалфейный шёлк, небесный голубой и лёгкий крой",
+      "summary": "Весенняя палитра становится воздушной: приглушённый шалфей, небесно-голубой, сливочный экрю и пыльная роза.",
+      "palette": [
+        { "name": "Шалфейный зелёный", "hex": 8296064, "garmentColor": "GREEN", "note": "Свежий природный тон для блуз и платьев" },
+        { "name": "Небесно-голубой", "hex": 8564946, "garmentColor": "BLUE", "note": "Воздушный пастельный акцент в сатине и рубашках" },
+        { "name": "Сливочный экрю", "hex": 15920610, "garmentColor": "WHITE", "note": "Мягкая светлая база под любую палитру" },
+        { "name": "Пыльная роза", "hex": 12883099, "garmentColor": "PINK", "note": "Деликатный акцент в деталях и аксессуарах" }
+      ],
+      "keyPieces": [
+        "Шёлковое платье или блейзер в оттенке шалфей и олива",
+        "Двубортное платье-жакет или рубашка пастельно-голубого тона",
+        "Прямые винтажные джинсы со светлым трикотажем",
+        "Лёгкий бежевый тренч и белые кожаные кеды"
+      ],
+      "looks": [
+        {
+          "id": "spr-sage",
+          "title": "Шалфей и олива в шёлке",
+          "subtitle": "Монохромный образ в природных оттенках с мягким поясом",
+          "tags": ["Sage Green", "Свидание", "Шёлк"],
+          "keyItems": ["Шалфейный верх", "Оливковая сумка", "Замшевая обувь"],
+          "colors": ["GREEN", "BEIGE"],
+          "occasion": "DATE",
+          "suggestedCategory": "TOP",
+          "photoId": "trend:trend_spring_sage.jpg",
+          "sourceLabel": "Pinterest · Spring Pastel"
+        },
+        {
+          "id": "spr-sky",
+          "title": "Небесно-голубой силуэт",
+          "subtitle": "Приталенный сатиновый крой с отложным воротником и воланом",
+          "tags": ["Sky Blue", "Работа", "Учёба"],
+          "keyItems": ["Голубое платье-блейзер", "Лаконичная сумка", "Светлые аксессуары"],
+          "colors": ["BLUE", "WHITE"],
+          "occasion": "WORK",
+          "suggestedCategory": "DRESS",
+          "photoId": "trend:trend_spring_sky.jpg",
+          "sourceLabel": "Pinterest · Pastel Tailoring"
+        },
+        {
+          "id": "spr-ecru",
+          "title": "Сливочный деним на каждый день",
+          "subtitle": "Молочный джемпер, прямые джинсы и светлые кеды для прогулок",
+          "tags": ["Ecru", "Прогулка", "База"],
+          "keyItems": ["Молочный джемпер", "Прямые джинсы", "Светлые кеды"],
+          "colors": ["WHITE", "BLUE"],
+          "occasion": "WALK",
+          "suggestedCategory": "TOP",
+          "photoId": "demo:white_shirt.jpg",
+          "sourceLabel": "Pinterest · Scandi Minimal"
+        }
+      ]
+    },
+    "SUMMER": {
+      "headline": "Прованский лён, терракотовый закат и невесомый силуэт",
+      "summary": "Летние образы строятся на дышащем хлопке и льне, светлом экрю и тёплом закатном шёлке.",
+      "palette": [
+        { "name": "Тёплая терракота", "hex": 12082491, "garmentColor": "RED", "note": "Выразительный закатный оттенок для шёлка" },
+        { "name": "Молочный лён", "hex": 16117990, "garmentColor": "WHITE", "note": "Базовый цвет лета для платьев и топов" },
+        { "name": "Персиковый нюд", "hex": 14598818, "garmentColor": "BEIGE", "note": "Мягкий нейтральный тон для обуви и сумок" },
+        { "name": "Морской деним", "hex": 5198502, "garmentColor": "BLUE", "note": "Свежий контраст к белому и бежевому" }
+      ],
+      "keyPieces": [
+        "Лёгкое платье миди на пуговицах из хлопка или шифона",
+        "Шёлковое платье на запáх в оттенке терракоты",
+        "Базовая футболка и свободные дышащие брюки",
+        "Солнцезащитные очки и лёгкие светлые кеды"
+      ],
+      "looks": [
+        {
+          "id": "sum-provence",
+          "title": "Кремовый прованс и пудра",
+          "subtitle": "Воздушное платье миди на пуговицах с нюдовыми деталями",
+          "tags": ["Summer Linen", "Прогулка", "Романтика"],
+          "keyItems": ["Светлое платье", "Пудровая мини-сумка", "Лёгкая обувь"],
+          "colors": ["WHITE", "PINK", "BEIGE"],
+          "occasion": "WALK",
+          "suggestedCategory": "DRESS",
+          "photoId": "trend:trend_summer_provence.jpg",
+          "sourceLabel": "Pinterest · Riviera Summer"
+        },
+        {
+          "id": "sum-terracotta",
+          "title": "Закатный шёлк и терракота",
+          "subtitle": "Струящийся фасон с акцентом на талии для летнего вечера",
+          "tags": ["Terracotta", "Свидание", "Вечер"],
+          "keyItems": ["Атласное платье", "Золотые акценты", "Босоножки или мюли"],
+          "colors": ["BROWN", "RED", "BEIGE"],
+          "occasion": "DATE",
+          "suggestedCategory": "DRESS",
+          "photoId": "trend:trend_summer_terracotta.jpg",
+          "sourceLabel": "Pinterest · Sunset Silk"
+        },
+        {
+          "id": "sum-mono",
+          "title": "Летний смарт-кэжуал",
+          "subtitle": "Тёмная футболка, светлые кеды и солнцезащитные очки",
+          "tags": ["Smart Casual", "Учёба", "Город"],
+          "keyItems": ["Базовая футболка", "Очки", "Светлые кеды"],
+          "colors": ["BLACK", "WHITE"],
+          "occasion": "STUDY",
+          "suggestedCategory": "ACCESSORY",
+          "photoId": "demo:sunglasses.jpg",
+          "sourceLabel": "Pinterest · City Summer"
+        }
+      ]
+    },
+    "AUTUMN": {
+      "headline": "Жареный эспрессо, карминовый шёлк и фактурная кожа",
+      "summary": "Осенняя капсула опирается на кофейные тона, матовую кожу, строгие жакеты и рубиновые акценты.",
+      "palette": [
+        { "name": "Жареный эспрессо", "hex": 5125673, "garmentColor": "BROWN", "note": "Ключевой тёмный оттенок осени" },
+        { "name": "Кармин и рубин", "hex": 9380912, "garmentColor": "RED", "note": "Насыщенный красный акцент в шёлке" },
+        { "name": "Оливковый мох", "hex": 6713428, "garmentColor": "GREEN", "note": "Благородный природный тон для многослойности" },
+        { "name": "Тёплый серый", "hex": 9209729, "garmentColor": "GRAY", "note": "Шерстяная основа для офисных образов" }
+      ],
+      "keyPieces": [
+        "Приталенный жакет цвета эспрессо с шёлковым топом",
+        "Кожаная косуха для прохладных и дождливых дней",
+        "Драпированное платье оттенка кармин",
+        "Коричневые челси и структурная кожаная сумка"
+      ],
+      "looks": [
+        {
+          "id": "aut-espresso",
+          "title": "Эспрессо и графитовый блейзер",
+          "subtitle": "Лаконичный жакет, топ цвета мокко и чёрная сумка-тоут",
+          "tags": ["Espresso", "Работа", "Old Money"],
+          "keyItems": ["Шоколадный топ", "Тёмный блейзер", "Чёрная кожаная сумка"],
+          "colors": ["BROWN", "BLACK"],
+          "occasion": "WORK",
+          "suggestedCategory": "TOP",
+          "photoId": "trend:trend_autumn_espresso.jpg",
+          "sourceLabel": "Pinterest · Autumn Chic"
+        },
+        {
+          "id": "aut-crimson",
+          "title": "Карминовый шёлк и бахрома",
+          "subtitle": "Эффектный вечерний силуэт в рубиновом тоне",
+          "tags": ["Crimson", "Свидание", "Акцент"],
+          "keyItems": ["Красное платье", "Вечерний клатч", "Лаконичная обувь"],
+          "colors": ["RED", "BROWN"],
+          "occasion": "DATE",
+          "suggestedCategory": "DRESS",
+          "photoId": "trend:trend_autumn_crimson.jpg",
+          "sourceLabel": "Pinterest · Editorial"
+        },
+        {
+          "id": "aut-leather",
+          "title": "Матовая кожа и деним",
+          "subtitle": "Косуха поверх базового трикотажа и коричневые ботинки",
+          "tags": ["Leather Jacket", "Прогулка", "Учёба"],
+          "keyItems": ["Кожаная косуха", "Прямые джинсы", "Кожаные ботинки"],
+          "colors": ["BLACK", "BLUE", "BROWN"],
+          "occasion": "WALK",
+          "suggestedCategory": "OUTERWEAR",
+          "photoId": "demo:winter_jacket.jpg",
+          "sourceLabel": "Pinterest · Street Minimal"
+        }
+      ]
+    }
+  }
+}

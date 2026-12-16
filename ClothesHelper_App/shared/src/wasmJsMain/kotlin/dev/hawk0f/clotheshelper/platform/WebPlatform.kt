@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import dev.hawk0f.clotheshelper.data.OpenMeteoRepository
+import dev.hawk0f.clotheshelper.data.RemoteTrendsRepository
 import dev.hawk0f.clotheshelper.domain.*
 import dev.hawk0f.clotheshelper.ml.OfflineRecognizer
 import io.ktor.client.HttpClient
@@ -99,7 +100,9 @@ class WebServices : PlatformServices {
     override val cities = BrowserCityStorage()
     override val photos = BrowserPhotoStorage()
     override val recognizer = OfflineRecognizer(BrowserModelRunner())
-    override val weather = OpenMeteoRepository(configuredClient(HttpClient(Js)))
+    private val httpClient = configuredClient(HttpClient(Js))
+    override val weather = OpenMeteoRepository(httpClient)
+    override val trends = RemoteTrendsRepository(httpClient)
     override val platformName = "Web · данные в этом браузере"
 }
 

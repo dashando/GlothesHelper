@@ -144,6 +144,8 @@ fun PhotoTile(
                 bytes != null -> bytes
                 photoId != null && photoId.startsWith("demo:") ->
                     Res.readBytes("files/demo/${photoId.removePrefix("demo:")}")
+                photoId != null && photoId.startsWith("trend:") ->
+                    Res.readBytes("files/trends/${photoId.removePrefix("trend:")}")
                 photoId != null -> photos.read(photoId)
                 else -> null
             }

@@ -29,7 +29,9 @@ class AndroidServices(context: Context) : PlatformServices {
     override val cities = RoomCityStorage(database)
     override val photos = FilePhotoStorage(File(context.filesDir, "photos"))
     override val recognizer = OfflineRecognizer(JavaModelRunner())
-    override val weather = OpenMeteoRepository(configuredClient(HttpClient(OkHttp)))
+    private val httpClient = configuredClient(HttpClient(OkHttp))
+    override val weather = OpenMeteoRepository(httpClient)
+    override val trends = RemoteTrendsRepository(httpClient)
     override val platformName = "Android"
 }
 
