@@ -117,7 +117,7 @@ class OfflineRecognizer(private val runner: ModelRunner) : ClothingRecognizer {
             fullDressScore >= 0.18f &&
             fullDressScore >= upperTopScore - 0.015f
 
-        if (isLikelyDress && fullZone != null) {
+        if (isLikelyDress) {
             detected += DetectedGarment(Category.DRESS, fullZone.color, fullDressScore, "Платье")
         } else {
             if (upperZone != null) {

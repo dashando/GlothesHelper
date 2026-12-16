@@ -17,7 +17,7 @@ enum class GarmentColor(val title: String, val rgb: Int) {
 
 @Serializable
 enum class Warmth(val title: String, val minimum: Double, val maximum: Double) {
-    LIGHT("Лёгкая", 18.0, 50.0), MILD("Демисезонная", 8.0, 28.0),
+    LIGHT("Лёгкая", 18.0, 50.0), MILD("Демисезонная", 5.0, 28.0),
     WARM("Тёплая", -5.0, 18.0), INSULATED("Зимняя", -40.0, 8.0)
 }
 

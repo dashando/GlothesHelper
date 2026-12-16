@@ -43,7 +43,7 @@ data object EditRoute
 private val editorialColorScheme = lightColorScheme(
     primary = EditorialPalette.Ink,
     onPrimary = EditorialPalette.Surface,
-    secondary = EditorialPalette.Secondary,
+    secondary = EditorialPalette.SageAccent,
     onSecondary = EditorialPalette.Surface,
     background = EditorialPalette.Background,
     onBackground = EditorialPalette.Ink,
